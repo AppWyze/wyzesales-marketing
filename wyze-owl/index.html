@@ -903,6 +903,9 @@
       <a href="/partners/">For ERP partners</a>
       <a href="https://app.wyzesales.com">Sign in</a>
       <a href="mailto:support@wyzesales.com">support@wyzesales.com</a>
+      <a href="https://app.wyzesales.com/legal/privacy-policy.pdf" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://app.wyzesales.com/legal/cookie-policy.pdf" target="_blank" rel="noopener">Cookie Notice</a>
+      <a href="#" onclick="openCookieSettings(event)">Cookie settings</a>
     </div>
   </div>
 </footer>
@@ -1004,6 +1007,63 @@
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
     sx = null;
   }, { passive: true });
+})();
+</script>
+
+<!-- Cookie consent and Microsoft Advertising (UET) tag, 2026-12-01. The tag loads only after "Accept". -->
+<style>
+  .cc-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 760px; margin: 0 auto;
+    background: var(--navy-mid, #13232D); color: var(--text, #EDF1F3); border: 1px solid var(--line, #2A3D48); border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45); padding: 16px 18px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    font-size: 14px; line-height: 1.5; }
+  .cc-banner[hidden] { display: none; }
+  .cc-banner p { flex: 1 1 320px; margin: 0; color: var(--text-2, #B7C5CD); }
+  .cc-banner a { color: var(--amber, #FFB23E); }
+  .cc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cc-btn { font: inherit; font-weight: 600; border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--line, #2A3D48);
+    background: transparent; color: var(--text, #EDF1F3); }
+  .cc-btn.cc-accept { background: var(--amber, #FFB23E); border-color: var(--amber, #FFB23E); color: var(--navy-deep, #0B1820); }
+</style>
+<div class="cc-banner" id="cc-banner" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p>We use cookies that this site needs to work. With your permission we also use Microsoft Advertising cookies to see whether our ads
+    bring visitors who get in touch. See our <a href="https://app.wyzesales.com/legal/cookie-policy.pdf" target="_blank" rel="noopener">Cookie Notice</a>.</p>
+  <div class="cc-actions">
+    <button type="button" class="cc-btn" id="cc-necessary">Only necessary</button>
+    <button type="button" class="cc-btn cc-accept" id="cc-accept">Accept</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'cookie_consent', TI = '187302085';
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var banner = document.getElementById('cc-banner');
+  function loadUet() {
+    if (window.__uetLoaded) return; window.__uetLoaded = true;
+    (function (w, d, t, u, o) { w[u] = w[u] || [], o.ts = (new Date).getTime(); var n = d.createElement(t);
+      n.src = 'https://bat.bing.net/bat.js?ti=' + o.ti + ('uetq' != u ? '&q=' + u : ''), n.async = 1,
+      n.onload = n.onreadystatechange = function () { var s = this.readyState; s && 'loaded' !== s && 'complete' !== s ||
+        (o.q = w[u], w[u] = new UET(o), w[u].push('pageLoad'), n.onload = n.onreadystatechange = null) };
+      var i = d.getElementsByTagName(t)[0]; i.parentNode.insertBefore(n, i);
+    })(window, document, 'script', 'uetq', { ti: TI });
+  }
+  // A conversion: the contact form sent, or a WhatsApp or email link clicked. Nothing is sent without consent.
+  window.trackConversion = function (action) {
+    if (read() === 'all') { window.uetq = window.uetq || []; window.uetq.push('event', action, {}); }
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('https://wa.me/') === 0) window.trackConversion('whatsapp_click');
+    else if (h.indexOf('mailto:') === 0) window.trackConversion('email_click');
+  });
+  document.getElementById('cc-accept').onclick = function () { save('all'); banner.hidden = true; loadUet(); };
+  document.getElementById('cc-necessary').onclick = function () {
+    var was = read(); save('necessary'); banner.hidden = true; if (was === 'all') location.reload();
+  };
+  window.openCookieSettings = function (e) { if (e) e.preventDefault(); banner.hidden = false; };
+  var c = read();
+  if (c === 'all') loadUet(); else if (c !== 'necessary') banner.hidden = false;
 })();
 </script>
 
